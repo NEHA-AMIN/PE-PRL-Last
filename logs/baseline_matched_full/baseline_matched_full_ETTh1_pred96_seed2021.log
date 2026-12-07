@@ -1,0 +1,45 @@
+Args in experiment:
+Namespace(model='informer', data='ETTh1', root_path='./data/ETT/', data_path='ETTh1.csv', features='M', target='OT', freq='h', checkpoints='./checkpoints/', seq_len=96, label_len=48, pred_len=96, enc_in=7, dec_in=7, c_out=7, d_model=512, n_heads=8, e_layers=2, d_layers=1, s_layers=[3, 2, 1], d_ff=2048, factor=5, padding=0, distil=True, dropout=0.05, attn='full', embed='timeF', activation='gelu', output_attention=False, decay_a=1.0, do_predict=False, mix=True, cols=None, num_workers=0, itr=1, train_epochs=6, batch_size=32, patience=3, learning_rate=0.0001, des='baseline_matched_full_ETTh1_pred96_seed2021', loss='mse', lradj='type1', use_amp=False, inverse=False, use_gpu=True, gpu=0, use_multi_gpu=False, devices='0,1,2,3', pe_mode='vanilla', detail_freq='h')
+Use GPU: cuda:0
+>>>>>>>start training : informer_ETTh1_ftM_sl96_ll48_pl96_dm512_nh8_el2_dl1_df2048_atfull_fc5_ebtimeF_dtTrue_mxTrue_baseline_matched_full_ETTh1_pred96_seed2021_0>>>>>>>>>>>>>>>>>>>>>>>>>>
+train 8449
+val 2785
+test 2785
+	iters: 100, epoch: 1 | loss: 0.4361755
+	speed: 0.1094s/iter; left time: 162.4463s
+	iters: 200, epoch: 1 | loss: 0.3709429
+	speed: 0.0936s/iter; left time: 129.6130s
+Epoch: 1 cost time: 25.195963859558105
+Epoch: 1, Steps: 264 | Train Loss: 0.4457451 Vali Loss: 0.9680874 Test Loss: 1.0805689
+Validation loss decreased (inf --> 0.968087).  Saving model ...
+Updating learning rate to 0.0001
+	iters: 100, epoch: 2 | loss: 0.3194308
+	speed: 0.2105s/iter; left time: 257.0173s
+	iters: 200, epoch: 2 | loss: 0.2445053
+	speed: 0.0914s/iter; left time: 102.4553s
+Epoch: 2 cost time: 24.234830379486084
+Epoch: 2, Steps: 264 | Train Loss: 0.2861619 Vali Loss: 0.9814643 Test Loss: 1.1718999
+EarlyStopping counter: 1 out of 3
+Updating learning rate to 5e-05
+	iters: 100, epoch: 3 | loss: 0.2380868
+	speed: 0.2017s/iter; left time: 192.9994s
+	iters: 200, epoch: 3 | loss: 0.2281825
+	speed: 0.0909s/iter; left time: 77.9186s
+Epoch: 3 cost time: 23.952431201934814
+Epoch: 3, Steps: 264 | Train Loss: 0.2268899 Vali Loss: 0.9971944 Test Loss: 1.0535042
+EarlyStopping counter: 2 out of 3
+Updating learning rate to 2.5e-05
+	iters: 100, epoch: 4 | loss: 0.2082634
+	speed: 0.2029s/iter; left time: 140.6393s
+	iters: 200, epoch: 4 | loss: 0.2092242
+	speed: 0.0924s/iter; left time: 54.7829s
+Epoch: 4 cost time: 24.286015033721924
+Epoch: 4, Steps: 264 | Train Loss: 0.2035486 Vali Loss: 0.9895179 Test Loss: 1.0377647
+EarlyStopping counter: 3 out of 3
+Early stopping
+>>>>>>>testing : informer_ETTh1_ftM_sl96_ll48_pl96_dm512_nh8_el2_dl1_df2048_atfull_fc5_ebtimeF_dtTrue_mxTrue_baseline_matched_full_ETTh1_pred96_seed2021_0<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+test 2785
+test shape: (87, 32, 96, 7) (87, 32, 96, 7)
+test shape: (2784, 96, 7) (2784, 96, 7)
+mse:1.080568790435791, mae:0.8641099333763123
+STATUS: COMPLETED

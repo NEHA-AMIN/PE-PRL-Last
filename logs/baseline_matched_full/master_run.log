@@ -1,0 +1,133 @@
+============================================================
+ Baseline (Matched, Full Attention) — mode: full
+ Date: Mon Dec  7 03:41:29 AM UTC 2026
+------------------------------------------------------------
+ Model:      Zhou Informer, unmodified (sinusoidal PE + timeF)
+ Attention:  full   | seq/label: 96/48 | d_ff 2048 | embed timeF
+ Pred lens:  48 96 192 336
+ Run labels: 2021 2022 2023   (labels only — NOT random seeds)
+ Epochs:     6 | Total runs: 12
+============================================================
+Copying baseline model files to /content/drive/MyDrive/Dist-Abl-PRL-All-Exs-ETTH1/Informer2020-original/models/ ...
+File copy complete.
+md5 of copied model files:
+d41d8cd98f00b204e9800998ecf8427e  __init__.py
+9705590c4fb2a0ef8930d0a807c219c9  attn.py
+f5fccf8a9787360d0c376c13534b1abb  embed.py
+a90d3931507459e5f708e7260238fccb  encoder.py
+e2173c2ef753d3a15e93ff081b099d5d  decoder.py
+2eddb097be726c896958858a22718cb8  model.py
+------------------------------------------------------------
+RUN 1/12: baseline_matched_full_ETTh1_pred48_seed2021
+pred_len=48 | run_label=2021
+Start: Mon Dec  7 03:41:29 AM UTC 2026
+STATUS: COMPLETED
+End: Mon Dec  7 03:43:14 AM UTC 2026
+
+------------------------------------------------------------
+RUN 2/12: baseline_matched_full_ETTh1_pred48_seed2022
+pred_len=48 | run_label=2022
+Start: Mon Dec  7 03:43:14 AM UTC 2026
+STATUS: COMPLETED
+End: Mon Dec  7 03:45:00 AM UTC 2026
+
+------------------------------------------------------------
+RUN 3/12: baseline_matched_full_ETTh1_pred48_seed2023
+pred_len=48 | run_label=2023
+Start: Mon Dec  7 03:45:00 AM UTC 2026
+STATUS: COMPLETED
+End: Mon Dec  7 03:46:47 AM UTC 2026
+
+------------------------------------------------------------
+RUN 4/12: baseline_matched_full_ETTh1_pred96_seed2021
+pred_len=96 | run_label=2021
+Start: Mon Dec  7 03:46:47 AM UTC 2026
+STATUS: COMPLETED
+End: Mon Dec  7 03:48:54 AM UTC 2026
+
+------------------------------------------------------------
+RUN 5/12: baseline_matched_full_ETTh1_pred96_seed2022
+pred_len=96 | run_label=2022
+Start: Mon Dec  7 03:48:54 AM UTC 2026
+STATUS: COMPLETED
+End: Mon Dec  7 03:51:02 AM UTC 2026
+
+------------------------------------------------------------
+RUN 6/12: baseline_matched_full_ETTh1_pred96_seed2023
+pred_len=96 | run_label=2023
+Start: Mon Dec  7 03:51:02 AM UTC 2026
+STATUS: COMPLETED
+End: Mon Dec  7 03:53:09 AM UTC 2026
+
+------------------------------------------------------------
+RUN 7/12: baseline_matched_full_ETTh1_pred192_seed2021
+pred_len=192 | run_label=2021
+Start: Mon Dec  7 03:53:09 AM UTC 2026
+STATUS: COMPLETED
+End: Mon Dec  7 03:56:37 AM UTC 2026
+
+------------------------------------------------------------
+RUN 8/12: baseline_matched_full_ETTh1_pred192_seed2022
+pred_len=192 | run_label=2022
+Start: Mon Dec  7 03:56:37 AM UTC 2026
+STATUS: COMPLETED
+End: Mon Dec  7 04:00:46 AM UTC 2026
+
+------------------------------------------------------------
+RUN 9/12: baseline_matched_full_ETTh1_pred192_seed2023
+pred_len=192 | run_label=2023
+Start: Mon Dec  7 04:00:46 AM UTC 2026
+STATUS: COMPLETED
+End: Mon Dec  7 04:03:35 AM UTC 2026
+
+------------------------------------------------------------
+RUN 10/12: baseline_matched_full_ETTh1_pred336_seed2021
+pred_len=336 | run_label=2021
+Start: Mon Dec  7 04:03:35 AM UTC 2026
+STATUS: COMPLETED
+End: Mon Dec  7 04:09:24 AM UTC 2026
+
+------------------------------------------------------------
+RUN 11/12: baseline_matched_full_ETTh1_pred336_seed2022
+pred_len=336 | run_label=2022
+Start: Mon Dec  7 04:09:24 AM UTC 2026
+STATUS: COMPLETED
+End: Mon Dec  7 04:15:13 AM UTC 2026
+
+------------------------------------------------------------
+RUN 12/12: baseline_matched_full_ETTh1_pred336_seed2023
+pred_len=336 | run_label=2023
+Start: Mon Dec  7 04:15:13 AM UTC 2026
+STATUS: COMPLETED
+End: Mon Dec  7 04:21:02 AM UTC 2026
+
+============================================================
+ SUMMARY — Baseline (Matched, Full Attention) — mode: full
+ Total: 12 | Completed: 12 | Failed: 0 | Skipped: 0
+------------------------------------------------------------
+ PredLen | Label | MSE        | MAE       
+ 48      | 2021  | 0.8687763810157776 | 0.7394245266914368
+ 48      | 2022  | 0.751952588558197 | 0.6559508442878723
+ 48      | 2023  | 0.8109880089759827 | 0.6855464577674866
+ 96      | 2021  | 1.080568790435791 | 0.8641099333763123
+ 96      | 2022  | 0.8059535026550293 | 0.6951475143432617
+ 96      | 2023  | 0.9150131344795227 | 0.7660896182060242
+ 192     | 2021  | 1.028374433517456 | 0.8123471140861511
+ 192     | 2022  | 1.0522874593734741 | 0.8332663178443909
+ 192     | 2023  | 0.9635679721832275 | 0.7885492444038391
+ 336     | 2021  | 1.0530117750167847 | 0.8093693256378174
+ 336     | 2022  | 0.9387887716293335 | 0.7708138227462769
+ 336     | 2023  | 1.161014437675476 | 0.8799137473106384
+
+ Mean ± sample std (ddof=1) across run labels:
+ PredLen | n  | MSE mean  | MSE std   | MAE mean  | MAE std  
+ 48      | 3  | 0.8106    | 0.0584    | 0.6936    | 0.0423   
+ 96      | 3  | 0.9338    | 0.1383    | 0.7751    | 0.0848   
+ 192     | 3  | 1.0147    | 0.0459    | 0.8114    | 0.0224   
+ 336     | 3  | 1.0509    | 0.1111    | 0.8200    | 0.0553   
+------------------------------------------------------------
+ Logs:    /content/drive/MyDrive/Dist-Abl-PRL-All-Exs-ETTH1/logs/baseline_matched_full
+ Results: /content/drive/MyDrive/Dist-Abl-PRL-All-Exs-ETTH1/results/baseline_matched_full  (baseline_matched_full_runs.csv, baseline_matched_full_summary.csv, .npy folders)
+ NOTE: run labels are not seeds; runs are unseeded, as in all historical ablations.
+============================================================
+Restored original /content/drive/MyDrive/Dist-Abl-PRL-All-Exs-ETTH1/Informer2020-original/models/
