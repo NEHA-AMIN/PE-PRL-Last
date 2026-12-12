@@ -1,8 +1,29 @@
 import argparse
 import os
+import random
+import numpy as np
 import torch
 
 from exp.exp_informer import Exp_Informer
+
+
+def set_seed(seed):
+    """Seed every RNG the training run touches, so a given seed is reproducible.
+
+    Covers: weight initialisation, dropout masks and DataLoader shuffling (torch),
+    plus numpy / python RNGs. Also asks cuDNN/cuBLAS for deterministic kernels.
+    """
+    os.environ['PYTHONHASHSEED'] = str(seed)
+    # must be set before the first cuBLAS call (the model is built after this)
+    os.environ.setdefault('CUBLAS_WORKSPACE_CONFIG', ':4096:8')
+    random.seed(seed)
+    np.random.seed(seed)
+    torch.manual_seed(seed)
+    torch.cuda.manual_seed_all(seed)
+    torch.backends.cudnn.deterministic = True
+    torch.backends.cudnn.benchmark = False
+    # warn_only: ops with no deterministic implementation warn instead of crashing
+    torch.use_deterministic_algorithms(True, warn_only=True)
 
 parser = argparse.ArgumentParser(description='[Informer] Long Sequences Forecasting')
 
@@ -49,6 +70,8 @@ parser.add_argument('--batch_size', type=int, default=32, help='batch size of tr
 parser.add_argument('--patience', type=int, default=3, help='early stopping patience')
 parser.add_argument('--learning_rate', type=float, default=0.0001, help='optimizer learning rate')
 parser.add_argument('--des', type=str, default='test',help='exp description')
+parser.add_argument('--seed', type=int, default=None,
+                    help='random seed. If omitted, NO seeding is done (legacy behaviour of all pre-Dec-2026 runs)')
 parser.add_argument('--loss', type=str, default='mse',help='loss function')
 parser.add_argument('--lradj', type=str, default='type1',help='adjust learning rate')
 parser.add_argument('--use_amp', action='store_true', help='use automatic mixed precision training', default=False)
@@ -101,6 +124,12 @@ print(args)
 Exp = Exp_Informer
 
 for ii in range(args.itr):
+    if args.seed is not None:
+        # seed immediately before the model is built (Exp(args) -> _build_model)
+        set_seed(args.seed + ii)
+        print('Seed set: {} (itr {})'.format(args.seed + ii, ii))
+    else:
+        print('Seed: NONE (unseeded run)')
     # setting record of experiments
     setting = '{}_{}_ft{}_sl{}_ll{}_pl{}_dm{}_nh{}_el{}_dl{}_df{}_at{}_fc{}_eb{}_dt{}_mx{}_{}_{}'.format(args.model, args.data, args.features, 
                 args.seq_len, args.label_len, args.pred_len,
