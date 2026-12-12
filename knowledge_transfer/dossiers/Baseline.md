@@ -1,5 +1,7 @@
 # Baseline (`experiments/Baseline`)
 
+> **Update 2026-12-12 — a config-matched control now exists.** `experiments/Baseline-Matched-Full` (commit `8d1db0f`, runs 2026-12-07; Paper-facing name: TBD (folder `Baseline-Matched-Full`)) runs the committed, md5-logged vanilla Informer with `--attn full` and seq_len/label_len 96/48 at pred_len 48/96/192/336 × labels 2021/2022/2023 through the shared `Informer2020-original/` runner. Its printed Namespace matches the ablations' except for their own `decay_a`/`pe_mode` knobs. See [`Baseline-Matched-Full.md`](Baseline-Matched-Full.md). This dossier is unchanged below and describes the **historical** Baseline (ProbSparse, phase-2 context 168/168 and 336/336, code not in repo). The statements below that "no config-matched" Baseline exists apply to this historical folder only.
+
 Files inspected for this dossier (read in full): `experiments/Baseline/baseline_phase1.sh`, `baseline_phase2.sh`, `run_phase1_baseline.sh`, `setup_dataset.sh`, `COLAB_INSTRUCTIONS.md`, all cells (sources and outputs) of `BaseLine_Model (1).ipynb` (parsed with `python3 -I`). Also the shared runner under `Informer2020-original/` (see `knowledge_transfer/shared_environment.md`), git history of `Informer2020-original/` (`git log`, `git show 00073ab:...`), and the empty directories `Informer2020-original/checkpoints/*baseline_ph1*` and `results/baseline_ph1_*`.
 
 Notation: `nb cell N` = cell index N (0-based) of `experiments/Baseline/BaseLine_Model (1).ipynb`.

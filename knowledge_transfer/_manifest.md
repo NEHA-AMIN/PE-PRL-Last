@@ -23,7 +23,15 @@ Repository root: `/Users/nehaamin/Desktop/PRL-SHIVANSH/Dist-Abl-PRL-All-Exs-ETTH
 | `Formula-B-pos` | Normalized Delta Ordering in Positional (Legendre) Space |
 | `Formula-B-sem` | Normalized Delta Ordering in Semantic Space |
 
-Out of scope (exist at repo root, not sources for dossiers): `Archived_experiments/` (at the repo root, not under `experiments/`), `Audit/`, `results/`, `md.md`, `colab_mse_results.xlsx`.
+**Added 2026-12-12 (15th folder, matched control):**
+
+| Repository folder (`experiments/<folder>`) | Paper-facing name |
+|---|---|
+| `Baseline-Matched-Full` | Paper-facing name: TBD (folder `Baseline-Matched-Full`) |
+
+`Baseline-Matched-Full` (commit `8d1db0f`, 2026-12-07) is a configuration-matched vanilla-Informer control: `--attn full`, seq_len/label_len 96/48, pred_len {48, 96, 192, 336} × run labels {2021, 2022, 2023}, run through the shared `Informer2020-original/` runner like the ablations. Its printed Namespace equals every ablation's apart from each ablation's own `decay_a`/`pe_mode` knob (verified in [`dossiers/Baseline-Matched-Full.md`](dossiers/Baseline-Matched-Full.md) §F). The historical `Baseline` folder is unchanged and stays in the table above as the historical (not config-matched) reference.
+
+Out of scope (exist at repo root, not sources for dossiers): `Archived_experiments/` (at the repo root, not under `experiments/`), `Audit/`, `results/`, `md.md`, `colab_mse_results.xlsx`. **Exception (2026-12-12):** `logs/baseline_matched_full/` (committed in `8d1db0f`) and `results/baseline_matched_full/` (untracked) are the run outputs of `Baseline-Matched-Full` and are used as sources by its dossier only. `results/baseline_matched_full/smoke/` is a smoke test, not results. `results/SUpporting Documents-Nov-26/` (old root documents) remains out of scope.
 
 ## 2. CRITICAL: how experiments are actually executed
 
@@ -39,6 +47,7 @@ Consequences every agent must handle:
 - **Stale-file risk.** If an experiment's script does not copy a module that its `model.py`/`embed.py` imports (e.g. `legendre_embedding.py`, `distance_operator.py`, `ordering_operator.py`), the version actually executed was whatever sat in `Informer2020-original/models/` at run time. For each experiment, list exactly which files the script copies and check every import against that list. If an imported module was not copied, mark the executed version **NOT ESTABLISHED FROM CODEBASE**.
 - **Shared runner may be modified.** Experiment flags such as `--decay_a` or `--pe_mode` must be parsed by `Informer2020-original/main_informer.py` and passed through `exp/exp_informer.py`. Verify that each flag a script passes is actually parsed and used; flag any that are silently ignored.
 - **Baseline runs elsewhere.** `experiments/Baseline/baseline_phase1.sh` sets `INFORMER_DIR="$PROJECT_ROOT/Informer2020"` — a folder that does **not** exist in this repository — and does not copy model files. Establish what code the Baseline executed, or mark it NOT ESTABLISHED.
+- **Matched control (added 2026-12-12).** `experiments/Baseline-Matched-Full/baseline_matched_full.sh` does use the copy mechanism: it backs up `Informer2020-original/models/` to `/content/models_backup_$$` (`:76-77`), copies all six of its `models/*.py` (`:87-89`), prints their md5s (`:93-94`), and restores the backup on exit via `trap restore_models EXIT` (`:78-83`). See `dossiers/Baseline-Matched-Full.md` §A.
 
 Scripts containing model-copy commands (`grep -lE "cp .*models|PYTHONPATH|sys.path"`): all experiment `.sh` files except the Baseline scripts. Each agent must read its own scripts fully.
 
@@ -84,6 +93,8 @@ scripts/ETTh1.sh, ETTh2.sh, ETTm1.sh, WTH.sh
 
 **Formula-B-sem:** `README.md`, `Order_Forumla_B_sem.ipynb`, `formula-B-sem-ph1.sh`, `formula-B-sem-ph2.sh`, `models/{__init__,attn,decoder,embed,encoder,model}.py` (no `legendre_embedding.py`)
 
+**Baseline-Matched-Full (added 2026-12-12):** `README.md`, `Baseline_revised.ipynb`, `baseline_matched_full.sh`, `models/{__init__,attn,decoder,embed,encoder,model}.py` (no `legendre_embedding.py`). Outputs outside the folder: `logs/baseline_matched_full/` (12 run logs + `master_run.log`, committed in `8d1db0f`); `results/baseline_matched_full/` (`baseline_matched_full_runs.csv`, `baseline_matched_full_summary.csv`, 12 `informer_…_0/{metrics,pred,true}.npy` folders, and `smoke/` = smoke test, not results; untracked in git).
+
 ## 5. md5 diff map (first 8 hex chars; line counts in parentheses)
 
 Reference hashes in `Informer2020-original/models/`: `attn 9705590c (163)`, `decoder 1b3e3c99 (51)`, `embed 07362b06 (172)`, `encoder 6dfa9298 (94)`, `legendre_embedding 1edee49d (91)`, `model 55b6df41 (174)`, `__init__ d41d8cd9 (0, empty)`.
@@ -103,18 +114,21 @@ Reference hashes in `Informer2020-original/models/`: `attn 9705590c (163)`, `dec
 | formula-A-sem | dc8d2156 (160) | 9603e6ff (49) | f28e6086 (267) | 94d2fe5d (97) | — | eca6183d (173) | |
 | Formula-B-pos | 000e3823 (153) | 2c152e8c (47) | da90536a (239) | cbc427c7 (92) | **= ref** 1edee49d | 97a6aced (174) | |
 | Formula-B-sem | dc8d2156 (160) | 9603e6ff (49) | acef7437 (288) | 94d2fe5d (97) | — | 1dd14714 (173) | |
+| Baseline-Matched-Full (added 2026-12-12) | **= ref** 9705590c | e2173c2e (50) | f5fccf8a (108) | a90d3931 (98) | — | 2eddb097 (158) | `__init__` d41d8cd9 (empty) |
+
+Baseline-Matched-Full note: `attn`, `decoder`, `embed`, `encoder`, `__init__` are byte-identical to `git show 00073ab:Informer2020-original/models/<f>.py`; `model.py` differs from `00073ab` (28546fe6) only by `, **kwargs` appended to the `Informer.__init__` and `InformerStack.__init__` signatures (`models/model.py:16`, `:89`). `embed f5fccf8a` matches no other experiment folder.
 
 ### Hash clusters worth knowing (identical files across experiments)
 
-- `decoder e2173c2e`: exp1_pre, exp1_post, exp2, exp3, exp3b, exp5, exp5b.
-- `encoder a90d3931`: exp1_pre, exp1_post, exp2, exp3, exp3b, exp5.
+- `decoder e2173c2e`: exp1_pre, exp1_post, exp2, exp3, exp3b, exp5, exp5b (and Baseline-Matched-Full; = `00073ab`).
+- `encoder a90d3931`: exp1_pre, exp1_post, exp2, exp3, exp3b, exp5 (and Baseline-Matched-Full; = `00073ab`).
 - `embed 08c40203`: exp1_pre and exp1_post share the same embed.py.
 - `model 9a7ce13d`: exp1_pre and exp1_post share the same model.py.
 - `model 28546fe6`: exp2, exp3, exp3b, exp5 share the same model.py.
 - `legendre_embedding ffad6f01`: exp2 and exp5 share it.
 - `encoder fe92dbaf`: exp6_post and exp6_pre share it.
 - `attn/decoder/encoder dc8d2156/9603e6ff/94d2fe5d`: formula-A-sem and Formula-B-sem share all three.
-- `attn 9705590c` (= current `Informer2020-original/models/attn.py`): exp2, exp3, exp3b, exp5, Formula-A-pos.
+- `attn 9705590c` (= current `Informer2020-original/models/attn.py`): exp2, exp3, exp3b, exp5, Formula-A-pos (and Baseline-Matched-Full).
 
 **"DIFFERS" in this table means the bytes differ — not necessarily that the math differs.** Differences may be comments, whitespace, logging or dead code. Each agent must diff the files (e.g. `diff -u`) and state whether each difference is semantic or cosmetic.
 

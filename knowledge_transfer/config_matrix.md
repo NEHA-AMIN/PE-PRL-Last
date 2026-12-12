@@ -2,6 +2,8 @@
 
 Companion to `knowledge_transfer/shared_environment.md` (runner semantics) and `knowledge_transfer/dossiers/Baseline.md`.
 
+**Update 2026-12-12:** rows for the matched control `Baseline-Matched-Full` (Paper-facing name: TBD (folder `Baseline-Matched-Full`); commit `8d1db0f`, runs 2026-12-07) were added to §1, §2, §4 and §5. Its run-time evidence is the per-run log, tagged `[L <file>]` = `logs/baseline_matched_full/<file>` (printed `Namespace(...)` on line 2 of every run log; the same text is in `Baseline_revised.ipynb` cell 7). Details: `dossiers/Baseline-Matched-Full.md`.
+
 **Source tags**
 - `[S file:line]` — value passed on the command line by that script (file relative to `experiments/<folder>/`).
 - `[D :line]` — not passed by the script; value is the default in `Informer2020-original/main_informer.py` at that line (current file). **Caveat:** for runs whose printed Namespace lacks `decay_a`/`pe_mode` (key set V0, see shared_environment.md §5), the `main_informer.py` that ran is not in the repo; its defaults are then taken from the printed Namespace, tagged `[N]`.
@@ -49,6 +51,8 @@ The run name encodes `sl/ll/pl/dm/nh/el/dl/df/at/fc/eb/dt/mx` (`main_informer.py
 | Formula-B-pos | ph2 `formula-B-pos-ph2.sh` | 96/48 [S :128-129] | 48, 96, 192, 336 [S :101] | 2021-2023 [S :100] | full [S :127] | default 1.0 [N cell 6] | `formula_b_pos` [S :149; N cell 6] | True/True [N] | cell 6; 12 runs | consistent |
 | **Formula-B-sem** | ph1 `formula-B-sem-ph1.sh` | 96/48 [S :117-118] | 96, 192 [S :90] | 2021 [S :88] | full [S :116] | default 1.0 [N cell 5] | `formula_b_sem` [S :138; N cell 5] | True/True [N] | `Order_Forumla_B_sem.ipynb` cell 5; 2 runs | consistent (7252 B both) |
 | Formula-B-sem | ph2 `formula-B-sem-ph2.sh` | 96/48 [S :121-122] | 48, 96, 192, 336 [S :94] | 2021-2023 [S :93] | full [S :120] | default 1.0 [N cell 6] | `formula_b_sem` [S :142; N cell 6] | True/True [N] | cell 6; 12 runs | consistent |
+| **Baseline-Matched-Full** (added 2026-12-12) | single phase, `baseline_matched_full.sh` mode `full` (default, [S :38, :49-51]) | 96/48 [S :127-128; L all 12 logs] | 48, 96, 192, 336 [S :51] | 2021, 2022, 2023 [S :51] (labels only; nothing seeded) | full [S :126; L] | not passed → 1.0 [D :41; L]; **inert** (absorbed by `**kwargs`, `models/model.py:16`) | not passed → 'vanilla' [D :66; L]; **inert** (same) | True/True [D :35, :43; L] | `Baseline_revised.ipynb` cell 7 + `logs/baseline_matched_full/*.log`; 12 runs `sl96_ll48_…_atfull_…_dtTrue_mxTrue_baseline_matched_full_ETTh1_pred{P}_seed{S}_0` | consistent: md5 of copied model files printed (`master_run.log:13-19`) = committed files |
+| Baseline-Matched-Full | smoke, same script mode `smoke` | 96/48 | 96 [S :48] | label `smoke` [S :48] | full | 1.0 (inert) | 'vanilla' (inert) | True/True | `Baseline_revised.ipynb` cell 6; 1 run, `train_epochs=1` [S :48] | pipeline check only, **not a result**; outputs relocated to `results/baseline_matched_full/smoke/` after the run |
 
 Script file sizes "at run" come from the `!ls -la <script>` cell output in each notebook; "repo" from `wc -c`.
 
@@ -87,6 +91,9 @@ Every script passes the same values: **e_layers 2, d_layers 1, factor 5, d_model
 | Formula-B-pos/formula-B-pos-ph2.sh | 121-151 | 131 | 132 | 133 | 137 | 138 | 139 | 140 | 141 | 142 | 147 | 146 | 144 | 145 | 148 |
 | Formula-B-sem/formula-B-sem-ph1.sh | 110-140 | 120 | 121 | 122 | 126 | 127 | 128 | 129 | 130 | 131 | 136 | 135 | 133 | 134 | 137 |
 | Formula-B-sem/formula-B-sem-ph2.sh | 114-144 | 124 | 125 | 126 | 130 | 131 | 132 | 133 | 134 | 135 | 140 | 139 | 137 | 138 | 141 |
+| Baseline-Matched-Full/baseline_matched_full.sh (added 2026-12-12) | 120-149 | 130 | 131 | 132 | 136 | 137 | 138 | 139 | 140 | 141 | 146 | 145 | 143 (`"$EPOCHS"` = 6 in mode `full`, :51; 1 in `smoke`, :48) | 144 | 147 |
+
+Baseline-Matched-Full also passes `--attn full` (:126), `--seq_len 96` (:127), `--label_len 48` (:128), `--enc_in/--dec_in/--c_out 7` (:133-135), `--activation gelu` (:142), `--features M` (:125). All 12 printed Namespaces show exactly the invariant values above `[L]`.
 
 For runs whose script is not in the repo (exp1_post phases 1-2 via `exp1_post_phase*.sh`; exp2 phase 2 via `exp2_phase2.sh`; exp3 via `exp3_label_only.sh`; exp3b phase 1 via `exp3b.sh`), these values are established only from the printed Namespace `[N]`; the script lines are NOT ESTABLISHED FROM CODEBASE.
 
@@ -117,9 +124,10 @@ Whether `decay_a` / `pe_mode` actually reach a model depends on the `exp_informe
 
 - **Identical across all 14 experiments' executed runs (per printed Namespaces):** features M, d_model 512, n_heads 8, e_layers 2, d_layers 1, d_ff 2048, factor 5, dropout 0.05, embed timeF, freq h, activation gelu, batch 32, lr 1e-4, epochs 6, patience 3, itr 1, lradj type1, use_amp False, distil True, mix True, padding 0.
 - **Baseline differs from all 13 others:** `attn=prob` vs `full`; phase-2 context 168/168 (pl 96, 192) and 336/336 (pl 336, 720) vs 96/48; extra horizons 24 and 720; different code tree.
-- **Phase-2 pred_len grids differ:** exp5 {48, 96, 192}; exp2 notebook {48, 96, 192}; exp1_pre/exp1_post/exp3b/exp6/Formula-* {48, 96, 192, 336}; exp3 and exp5b have **no phase 2**; Baseline {24, 48, 96, 192, 336, 720}.
+- **Baseline-Matched-Full (added 2026-12-12) is config-matched to all 13 ablations.** A key-by-key comparison of its 12 printed Namespaces with every printed Namespace in every ablation notebook finds, apart from `pred_len`/`des`, differences **only** in each ablation's own mechanism knob: `decay_a`/`pe_mode` absent in the V0 notebooks (exp1_pre, exp1_post main runs, exp2, exp3, exp3b, exp5, exp5b); `pe_mode` absent in the V1 exp1_post α0.5 rerun; `decay_a` = 0.5/2.0 in exp6_* runs with α ≠ 1.0; `pe_mode` = the Formula mode in Formula-*. Every other key (including `attn='full'`, `seq_len=96`, `label_len=48`, all of the invariant list above, `num_workers`, `use_gpu`, `devices`, `s_layers`, `detail_freq`) is identical. For Baseline-Matched-Full the printed `decay_a=1.0` and `pe_mode='vanilla'` are inert. It differs from the historical Baseline in `attn` (full vs prob), phase-2 context (96/48 everywhere), horizons and code tree. Not matched by configuration: runner version for V0 ablations (non-Namespace code NOT ESTABLISHED), run date/library versions, and unseeded random state. Model difference: no L/O/D **and the sinusoidal PE kept**, whereas every ablation removes PE (`comparisons/relationship_matrix.md` §1). See `dossiers/Baseline-Matched-Full.md` §F.
+- **Phase-2 pred_len grids differ:** exp5 {48, 96, 192}; exp2 notebook {48, 96, 192}; exp1_pre/exp1_post/exp3b/exp6/Formula-* {48, 96, 192, 336}; exp3 and exp5b have **no phase 2**; Baseline {24, 48, 96, 192, 336, 720}; Baseline-Matched-Full {48, 96, 192, 336} × 3 (covers every ablation horizon; its pred 96/192 label-2021 runs share the phase-1 configuration too, since ablation phase-1 and phase-2 Namespaces differ only in `des`).
 - **α grids:** exp1_pre/exp1_post/exp6 phase 1 use labels 0.5/1.0/2.0; phase 2 fixed α per script/des (exp1_pre 1.0, exp1_post 1.0 + a partial 0.5 rerun, exp6_post 0.5, exp6_pre 0.5 and 2.0). exp2 runs printed no α at all. Whether α took effect at run time for exp1_pre, exp1_post and exp2 is NOT ESTABLISHED FROM CODEBASE (shared_environment.md §4.1, §12.3).
-- **Runner version differs by date:** V0 (Apr 5: exp1_pre, exp1_post, exp2, exp3, exp3b, exp5, exp5b), V1 (May 16: exp1_post α0.5 rerun), V2 (Aug 5–16: Formula-*, exp6). Non-Namespace runner code (data loader, training loop, metric) for V0 runs is NOT ESTABLISHED FROM CODEBASE.
+- **Runner version differs by date:** V0 (Apr 5: exp1_pre, exp1_post, exp2, exp3, exp3b, exp5, exp5b), V1 (May 16: exp1_post α0.5 rerun), V2 (Aug 5–16: Formula-*, exp6; Dec 7: Baseline-Matched-Full, committed runner unchanged since `b2b73f5`). Non-Namespace runner code (data loader, training loop, metric) for V0 runs is NOT ESTABLISHED FROM CODEBASE.
 
 ---
 
@@ -132,3 +140,4 @@ Whether `decay_a` / `pe_mode` actually reach a model depends on the `exp_informe
 5. **Formula-A-pos:** notebook calls `formula-A-pos-ph2.sh`; repo file is `Formula-A-pos-ph2.sh`.
 6. **exp2_phase2_alpha0.5.sh:** present in repo, never executed in any repo notebook.
 7. **Baseline:** scripts run from `Informer2020/` (not in repo); `baseline_phase2.sh` was not in that folder's listing when the notebook started.
+8. **Baseline-Matched-Full (added 2026-12-12):** no script ↔ run mismatch found. Printed header, md5 list and Namespaces agree with the committed `baseline_matched_full.sh` and `models/*.py`. Only deviation from the script's own layout: smoke outputs, which the script writes into `results/baseline_matched_full/` (`:44`), sit in `results/baseline_matched_full/smoke/` in the repo (moved after the run).
